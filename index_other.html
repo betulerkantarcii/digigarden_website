@@ -86,10 +86,10 @@
       padding: 1rem 1.5rem;
       border-bottom: 1px solid transparent;
       transition:
-        background   0.22s ease-out,
+        background 0.22s ease-out,
         border-color 0.22s ease-out,
-        box-shadow   0.3s  ease-out,
-        padding      0.24s cubic-bezier(0.34, 1.4, 0.64, 1);
+        box-shadow 0.3s ease-out,
+        padding 0.24s cubic-bezier(0.34, 1.4, 0.64, 1);
     }
 
     #navbar.solid {
@@ -137,12 +137,12 @@
     }
 
     /* ─── Hero scroll container ─── */
-    #hero-scroll {
-      height: 350vh;
+    #scroll-stage {
+      height: 250vh;
       position: relative;
     }
 
-    #hero-sticky {
+    #sticky-frame {
       position: sticky;
       top: 0;
       height: 100vh;
@@ -152,30 +152,44 @@
       justify-content: center;
     }
 
-    .hero-frame {
+    /* ─── Clip-path wipe frames ─── */
+    .frame {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
+      background-size: cover;
+      background-position: center;
       transform: scale(1.2);
-      will-change: opacity;
+      will-change: clip-path;
     }
 
-    .hero-shade {
+    #f0 {
+      background-image: url('frame0.jpg');
+      clip-path: inset(0 0 0 0);
+    }
+
+    #f1 {
+      background-image: url('frame1.jpg');
+      clip-path: inset(0 0 100% 0);
+    }
+
+    #f2 {
+      background-image: url('frame2.jpg');
+      clip-path: inset(0 100% 0 0);
+    }
+
+    #f3 {
+      background-image: url('frame3.jpg');
+      clip-path: inset(100% 0 0 0);
+    }
+
+    .frame::after {
+      content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(160deg,
-          rgba(10, 46, 26, 0.80) 0%,
-          rgba(10, 46, 26, 0.60) 50%,
-          rgba(10, 46, 26, 0.80) 100%);
-      transition: opacity 0.5s ease;
-    }
-
-    /* slide 1 & 2 — yazılar net görünür ama arka plan da belli olur */
-    .hero-shade.light-slide {
-      opacity: 0.42;
+      background: linear-gradient(to bottom,
+          rgba(0, 0, 0, 0.25) 0%,
+          rgba(0, 0, 0, 0.05) 35%,
+          rgba(0, 0, 0, 0.72) 100%);
     }
 
     /* ─── Chapter text shadow for legibility over any video frame ─── */
@@ -202,11 +216,14 @@
       align-items: center;
       justify-content: center;
       opacity: 0;
+      transform: translateY(22px);
       pointer-events: none;
-      will-change: opacity;
+      transition: opacity 0.75s ease, transform 0.75s ease;
     }
 
     .chapter.visible {
+      opacity: 1;
+      transform: translateY(0);
       pointer-events: auto;
     }
 
@@ -259,6 +276,7 @@
       perspective: 1200px;
       perspective-origin: 50% 0%;
     }
+
     .cscroll-card {
       transform-origin: 50% 0%;
       will-change: transform;
@@ -269,6 +287,7 @@
         0 84px 50px #00000026,
         0 149px 60px #0000000a;
     }
+
     .cscroll-img {
       will-change: transform;
     }
@@ -491,26 +510,76 @@
       pointer-events: none;
       z-index: 2;
     }
+
     .eshape {
       position: absolute;
       border-radius: 999px;
       opacity: 0;
     }
+
     .eshape-inner {
       width: 100%;
       height: 100%;
       border-radius: 999px;
       backdrop-filter: blur(2px);
-      border: 1.5px solid rgba(255,255,255,0.15);
-      box-shadow: 0 8px 32px 0 rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px 0 rgba(255, 255, 255, 0.08);
       position: relative;
     }
+
     .eshape-inner::after {
       content: '';
       position: absolute;
       inset: 0;
       border-radius: 999px;
-      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.18), transparent 70%);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18), transparent 70%);
+    }
+
+    /* ─── Scroll hint ─── */
+    #hint {
+      position: absolute;
+      bottom: 2.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+
+    #hint.hidden {
+      opacity: 0;
+    }
+
+    .hint-text {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .hint-arrow {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, transparent, #22C55E);
+      animation: arrowPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes arrowPulse {
+
+      0%,
+      100% {
+        transform: scaleY(1);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: scaleY(1.3);
+        opacity: 1;
+      }
     }
 
     /* ─── Reduced motion ─── */
@@ -533,8 +602,8 @@
 
     /* ─── Mobile ─── */
     @media (max-width: 767px) {
-      #hero-scroll {
-        height: 300vh;
+      #scroll-stage {
+        height: 250vh;
       }
     }
   </style>
@@ -636,16 +705,14 @@
 
 
   <!-- ░░░ HERO — SCROLL-SCRUBBED VIDEO ░░░ -->
-  <section id="hero-scroll" aria-label="Hero">
-    <div id="hero-sticky">
+  <div id="scroll-stage" aria-label="Hero">
+    <div id="sticky-frame">
 
-      <!-- Background frames (crossfade by scroll) -->
-      <img id="frame0" class="hero-frame" src="frame0.jpg" alt="" aria-hidden="true">
-      <img id="frame1" class="hero-frame" src="frame1.jpg" alt="" aria-hidden="true" style="opacity:0">
-      <img id="frame2" class="hero-frame" src="frame2.jpg" alt="" aria-hidden="true" style="opacity:0">
-      <img id="frame3" class="hero-frame" src="frame3.jpg" alt="" aria-hidden="true" style="opacity:0">
-
-      <div id="hero-shade" class="hero-shade light-slide"></div>
+      <!-- Background frames (clip-path wipe by scroll) -->
+      <div class="frame" id="f0" aria-hidden="true"></div>
+      <div class="frame" id="f1" aria-hidden="true"></div>
+      <div class="frame" id="f2" aria-hidden="true"></div>
+      <div class="frame" id="f3" aria-hidden="true"></div>
 
       <!-- ── Chapter 0 · Hook (0 – 20%) ── -->
       <div id="ch0" class="chapter">
@@ -659,12 +726,6 @@
           <p class="text-xl md:text-2xl text-white max-w-xl mx-auto mb-10 leading-relaxed" data-i18n="ch0.p">
             Precision soil intelligence that empowers every farmer — from field to harvest.
           </p>
-          <div class="scroll-cue inline-flex flex-col items-center gap-2 text-white/50 text-sm">
-            <span data-i18n="ch0.scroll">Scroll to explore</span>
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </div>
         </div>
       </div>
 
@@ -784,8 +845,14 @@
         <div class="c-dot" id="dot3"></div>
       </div>
 
+      <!-- Scroll hint -->
+      <div id="hint">
+        <span class="hint-text" data-i18n="scroll.hint">Scroll</span>
+        <div class="hint-arrow"></div>
+      </div>
+
     </div>
-  </section>
+  </div>
 
 
   <!-- ░░░ GRANTS BAND ░░░ -->
@@ -861,7 +928,9 @@
             class="cscroll-card fcard bg-white rounded-3xl p-8 pt-14 md:pt-24 shadow-sm border border-[#CA8A04]/10 w-full flex-1 flex flex-col justify-between">
             <div>
               <p class="text-[#CA8A04] font-semibold text-xs tracking-widest uppercase mb-2">DigiFert Pro</p>
-              <span class="inline-block text-[#CA8A04] bg-[#CA8A04]/10 text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full mb-3">Coming Soon</span>
+              <span
+                class="inline-block text-[#CA8A04] bg-[#CA8A04]/10 text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full mb-3" data-i18n="coming.soon">Coming
+                Soon</span>
               <h3 class="font-heading text-2xl font-bold text-[#14532D] mb-4" data-i18n="fert.h3">Ammonium Nitrogen
                 Meter</h3>
               <p class="text-[#14532D]/65 leading-relaxed mb-6" data-i18n="fert.p">
@@ -919,7 +988,9 @@
             class="cscroll-card fcard bg-white rounded-3xl p-8 pt-14 md:pt-24 shadow-sm border border-[#22C55E]/10 w-full flex-1 flex flex-col justify-between">
             <div>
               <p class="text-[#15803D] font-semibold text-xs tracking-widest uppercase mb-2">DigiSoil Pro</p>
-              <span class="inline-block text-[#15803D] bg-[#15803D]/10 text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full mb-3">Coming Soon</span>
+              <span
+                class="inline-block text-[#15803D] bg-[#15803D]/10 text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full mb-3" data-i18n="coming.soon">Coming
+                Soon</span>
               <h3 class="font-heading text-2xl font-bold text-[#14532D] mb-4" data-i18n="soil.h3">AI Soil Texture
                 Analyser</h3>
               <p class="text-[#14532D]/65 leading-relaxed mb-6" data-i18n="soil.p">
@@ -1129,7 +1200,8 @@
           <div class="team-member-row" data-member="1">
             <div class="flex items-center gap-2.5">
               <span class="team-indicator"></span>
-              <span class="team-name font-heading text-base md:text-lg font-semibold leading-none">Betul ERKANTARCI</span>
+              <span class="team-name font-heading text-base md:text-lg font-semibold leading-none">Betul
+                ERKANTARCI</span>
             </div>
             <p class="mt-1.5 pl-[27px] text-[10px] font-medium uppercase tracking-[0.2em] text-[#14532D]/45"
               data-i18n="team.r1">CTO &amp; Product Designer</p>
@@ -1138,7 +1210,8 @@
           <div class="team-member-row" data-member="5">
             <div class="flex items-center gap-2.5">
               <span class="team-indicator"></span>
-              <span class="team-name font-heading text-base md:text-lg font-semibold leading-none">Prof. Dr. Serkan ŞAHAN</span>
+              <span class="team-name font-heading text-base md:text-lg font-semibold leading-none">Prof. Dr. Serkan
+                ŞAHAN</span>
             </div>
             <p class="mt-1.5 pl-[27px] text-[10px] font-medium uppercase tracking-[0.2em] text-[#14532D]/45"
               data-i18n="team.r5">Agronomist</p>
@@ -1462,6 +1535,8 @@
             'team.r6': 'App Developer',
             'team.r7': 'R&D Technician',
             'nav.cta': 'Get a Demo',
+            'scroll.hint': 'Scroll',
+            'coming.soon': 'Coming Soon',
             /* Chapter 0 — Hook */
             'ch0.kicker': 'Smart Agriculture Technology',
             'ch0.h1': 'Know Your Soil.<br><span class="text-[#22C55E]">Grow Your</span><br>Future.',
@@ -1470,7 +1545,7 @@
             /* Chapter 1 — Every Farmer */
             'ch1.kicker': 'The DigiGarden Difference',
             'ch1.h2': 'Every Farmer<br>Deserves<br><span class="text-[#22C55E]">Precision Data.</span>',
-            'ch1.p': 'From smallholder plots to commercial farms — DigiGarden kits put lab-grade soil intelligence in the palm of your hand, anywhere, in seconds.',
+            'ch1.p': 'From smallholder plots to commercial farms — DigiGarden kits put lab-grade soil intelligence in the palm of your hand, anywhere, in minutes.',
             'ch1.btn1': 'Start Free Trial',
             'ch1.btn2': 'Explore Products',
             /* Chapter 2 — DigiSoil Pro */
@@ -1527,7 +1602,7 @@
             'hiw.s1.h': 'Photograph or Test',
             'hiw.s1.p': 'With DigiSoil Pro, photograph your soil directly with the mobile app. With DigiFert Pro, apply the single-use chemical kit to your soil sample and photograph the result.',
             'hiw.s2.h': 'AI Analyses Instantly',
-            'hiw.s2.p': 'The mobile app\'s AI processes your image in seconds — identifying soil texture class or measuring ammonium nitrogen level with over 80% accuracy.',
+            'hiw.s2.p': 'The mobile app\'s AI processes your image in minutes — identifying soil texture class or measuring ammonium nitrogen level with over 80% accuracy.',
             'hiw.s3.h': 'Get Your Recommendations',
             'hiw.s3.p': 'Receive your soil texture class, tailored fertilizer dosage, and crop recommendations instantly — no lab, no expert, no waiting.',
             /* Testimonials */
@@ -1584,6 +1659,8 @@
             'team.r6': 'Uygulama Geliştirici',
             'team.r7': 'Ar-Ge Teknikeri',
             'nav.cta': 'Demo Al',
+            'scroll.hint': 'Kaydır',
+            'coming.soon': 'Çok Yakında',
             /* Chapter 0 — Hook */
             'ch0.kicker': 'Akıllı Tarım Teknolojisi',
             'ch0.h1': 'Toprağını Tanı.<br><span class="text-[#22C55E]">Geleceğini</span><br>Yetiştir.',
@@ -1592,7 +1669,7 @@
             /* Chapter 1 — Every Farmer */
             'ch1.kicker': 'DigiGarden Farkı',
             'ch1.h2': 'Her Çiftçi<br>Hassas Veriye<br><span class="text-[#22C55E]">Hak Kazanır.</span>',
-            'ch1.p': 'Küçük tarla sahiplerinden büyük çiftliklere kadar — DigiGarden kitleri, laboratuvar kalitesinde toprak zekasını elinizin altına taşır; her yerde, saniyeler içinde.',
+            'ch1.p': 'Küçük tarla sahiplerinden büyük çiftliklere kadar — DigiGarden kitleri, laboratuvar kalitesinde toprak zekasını elinizin altına taşır; her yerde, dakikalar içinde.',
             'ch1.btn1': 'Ücretsiz Dene',
             'ch1.btn2': 'Ürünleri İncele',
             /* Chapter 2 — DigiSoil Pro */
@@ -1649,7 +1726,7 @@
             'hiw.s1.h': 'Fotoğrafla veya Test Et',
             'hiw.s1.p': 'DigiSoil Pro ile mobil uygulama üzerinden toprağınızın fotoğrafını çekin. DigiFert Pro ile tek kullanımlık kimyasal kiti toprak örneğinize uygulayın ve sonucu fotoğraflayın.',
             'hiw.s2.h': 'Yapay Zeka Anında Analiz Eder',
-            'hiw.s2.p': 'Mobil uygulamanın yapay zekası görüntünüzü saniyeler içinde işler; %80\'in üzerinde doğrulukla toprak doku sınıfını veya amonyum azot seviyesini tespit eder.',
+            'hiw.s2.p': 'Mobil uygulamanın yapay zekası görüntünüzü dakikalar içinde işler; %80\'in üzerinde doğrulukla toprak doku sınıfını veya amonyum azot seviyesini tespit eder.',
             'hiw.s3.h': 'Tavsiyeni Al',
             'hiw.s3.p': 'Toprak doku sınıfın, kişiselleştirilmiş gübre dozun ve ekim önerilerin anında telefonuna gelir — laboratuvar, uzman ve bekleme yok.',
             /* Testimonials */
@@ -1779,7 +1856,8 @@
         setTimeout(() => loader.style.display = 'none', 650);
       }
 
-      const heroScroll = document.getElementById('hero-scroll');
+      const stage = document.getElementById('scroll-stage');
+      const hint = document.getElementById('hint');
       const navbar = document.getElementById('navbar');
       const progressBar = document.getElementById('progress-bar');
       const ham = document.getElementById('ham');
@@ -1800,43 +1878,38 @@
         document.getElementById('dot3'),
       ];
 
-      /* ── Chapter scroll ranges — 4 equal slots of 0.25 each ── */
-      const RANGES = [
-        [-0.12, 0.25], // ch0
-        [0.25, 0.50], // ch1
-        [0.50, 0.75], // ch2
-        [0.75, 1.12], // ch3
-      ];
-      const FADE = 0.09;
+      /* ── Smooth ease-in-out curve ── */
+      function ease(t) { return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
 
-      /* ── Smooth ease-in-out curve for all opacity transitions ── */
-      function ease(t) { return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }
-
-      /* ── Frame crossfade ── */
+      /* ── Clip-path wipe frames ── */
       const frames = [
-        document.getElementById('frame0'),
-        document.getElementById('frame1'),
-        document.getElementById('frame2'),
-        document.getElementById('frame3'),
+        document.getElementById('f0'),
+        document.getElementById('f1'),
+        document.getElementById('f2'),
+        document.getElementById('f3'),
       ];
-      // Frame crossfade — wider window for silky overlap
-      const XFADE = [
-        [0.18, 0.32],  // frame0 → frame1
-        [0.43, 0.57],  // frame1 → frame2
-        [0.68, 0.82],  // frame2 → frame3
+      const WIPE_DIRS = [null, 'up', 'left', 'down'];
+      const WIPE_ZONES = [
+        { frame: 0, start: 0, end: 0.05 },
+        { frame: 1, start: 0.05, end: 0.38 },
+        { frame: 2, start: 0.38, end: 0.70 },
+        { frame: 3, start: 0.70, end: 1.00 },
       ];
+
       function updateFrames(p) {
-        const t = (p, a, b) => ease(Math.max(0, Math.min(1, (p - a) / (b - a))));
-        const f1 = t(p, XFADE[0][0], XFADE[0][1]);
-        const f2 = t(p, XFADE[1][0], XFADE[1][1]);
-        const f3 = t(p, XFADE[2][0], XFADE[2][1]);
-        frames[0].style.opacity = 1 - f1;
-        frames[1].style.opacity = f1 * (1 - f2);
-        frames[2].style.opacity = f2 * (1 - f3);
-        frames[3].style.opacity = f3;
+        WIPE_ZONES.slice(1).forEach(z => {
+          const f = frames[z.frame];
+          const dir = WIPE_DIRS[z.frame];
+          let t = (p - z.start) / (z.end - z.start);
+          t = Math.max(0, Math.min(1, t));
+          const hidden = (1 - t) * 100;
+          if (dir === 'up') f.style.clipPath = `inset(0 0 ${hidden}% 0)`;
+          if (dir === 'left') f.style.clipPath = `inset(0 ${hidden}% 0 0)`;
+          if (dir === 'down') f.style.clipPath = `inset(${hidden}% 0 0 0)`;
+        });
       }
 
-      /* ── Image loader — hide screen once frame0 is ready ── */
+      /* ── Loader — hide after short delay ── */
       let loaderHidden = false;
       function maybeHideLoader() {
         if (loaderHidden) return;
@@ -1844,45 +1917,28 @@
         loaderBar.style.width = '100%';
         setTimeout(hideLoader, 300);
       }
-      const f0 = document.getElementById('frame0');
-      if (f0.complete && f0.naturalWidth) {
-        maybeHideLoader();
-      } else {
-        f0.addEventListener('load', maybeHideLoader);
-        f0.addEventListener('error', maybeHideLoader);
-        setTimeout(maybeHideLoader, 4000);
-      }
+      setTimeout(maybeHideLoader, 600);
 
-      /* ── Scroll progress within hero section (0–1) ── */
+      /* ── Scroll progress within hero section (0–1) — getBoundingClientRect ── */
       function heroProgress() {
-        const top = heroScroll.offsetTop;
-        const h = heroScroll.offsetHeight;
+        const stageTop = stage.getBoundingClientRect().top;
+        const stageH = stage.offsetHeight;
         const vh = window.innerHeight;
-        const p = (window.scrollY - top) / (h - vh);
-        return Math.max(0, Math.min(1, p));
+        const scrolled = -stageTop;
+        const total = stageH - vh;
+        return Math.max(0, Math.min(1, scrolled / total));
       }
 
-      /* ── Chapter opacity with smooth cross-fade ── */
-      function chOpacity(p, start, end) {
-        if (p <= start || p >= end) return 0;
-        if (p < start + FADE) return ease((p - start) / FADE);
-        if (p > end - FADE) return ease((end - p) / FADE);
-        return 1;
-      }
-
-      const heroShade = document.getElementById('hero-shade');
-
-      /* ── Update chapters + dots ── */
+      /* ── Update chapters — zone-based active toggle ── */
+      let activeChapter = 0;
       function updateChapters(p) {
-        chapters.forEach((ch, i) => {
-          const [s, e] = RANGES[i];
-          const op = chOpacity(p, s, e);
-          ch.style.opacity = op;
-          ch.classList.toggle('visible', op > 0);
-          dots[i].classList.toggle('active', op > 0.4);
-        });
-        // slides 0 & 1 (p < 0.5) = light shade, slides 2 & 3 = dark
-        heroShade.classList.toggle('light-slide', p < 0.5);
+        let active = 0;
+        WIPE_ZONES.forEach((z, i) => { if (p >= z.start) active = i; });
+        if (active !== activeChapter) {
+          chapters.forEach((ch, i) => ch.classList.toggle('visible', i === active));
+          dots.forEach((d, i) => d && d.classList.toggle('active', i === active));
+          activeChapter = active;
+        }
       }
 
       /* ── Navbar ── */
@@ -1922,13 +1978,13 @@
         }
 
         shapes.forEach(shape => {
-          const delay  = parseFloat(shape.dataset.delay || 0) * 1000;
+          const delay = parseFloat(shape.dataset.delay || 0) * 1000;
           const rotate = parseFloat(shape.dataset.rotate || 0);
 
           setTimeout(() => {
             shape.style.transition = 'opacity 1.2s ease, transform 2.4s cubic-bezier(0.23,0.86,0.39,0.96)';
-            shape.style.opacity    = '1';
-            shape.style.transform  = `translateY(0px) rotate(${rotate}deg)`;
+            shape.style.opacity = '1';
+            shape.style.transform = `translateY(0px) rotate(${rotate}deg)`;
             setTimeout(() => {
               shape.style.transition = 'none';
               startFloat(shape, rotate);
@@ -1949,7 +2005,7 @@
       const cscrollItems = Array.from(document.querySelectorAll('.cscroll-outer')).map(outer => ({
         outer,
         card: outer.querySelector('.cscroll-card'),
-        img:  outer.querySelector('.cscroll-img'),
+        img: outer.querySelector('.cscroll-img'),
       }));
 
       function updateContainerScroll() {
@@ -1961,10 +2017,10 @@
           // 0 = card enters bottom of viewport, 1 = card top reaches 20% from top
           const raw = (vh - rect.top) / (vh * 0.85);
           const p = Math.max(0, Math.min(1, raw));
-          const e = p < 0.5 ? 2*p*p : -1+(4-2*p)*p; // ease-in-out
+          const e = p < 0.5 ? 2 * p * p : -1 + (4 - 2 * p) * p; // ease-in-out
           const rotateX = isMobile ? (13 * (1 - e)) : (20 * (1 - e));
-          const scale   = isMobile ? (0.85 + 0.15 * e) : (1.05 - 0.05 * e);
-          const transY  = (1 - e) * 24;
+          const scale = isMobile ? (0.85 + 0.15 * e) : (1.05 - 0.05 * e);
+          const transY = (1 - e) * 24;
           card.style.transform = `rotateX(${rotateX}deg) scale(${scale}) translateY(${transY}px)`;
         });
       }
@@ -2001,6 +2057,7 @@
           const p = heroProgress();
           updateFrames(p);
           updateChapters(p);
+          hint.classList.toggle('hidden', p > 0.05);
           updateNavbar();
           updateProgressBar();
           revealAll();
@@ -2095,17 +2152,9 @@
         });
       }
 
-      /* ── Reduced-motion: show chapter 0 immediately ── */
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        chapters[0].style.opacity = '1';
-        chapters[0].classList.add('visible');
-        dots[0].classList.add('active');
-      } else {
-        /* Init state */
-        updateChapters(0);
-        chapters[0].style.opacity = '1';
-        dots[0].classList.add('active');
-      }
+      /* ── Init: show chapter 0 ── */
+      chapters[0].classList.add('visible');
+      if (dots[0]) dots[0].classList.add('active');
 
       /* Initial pass */
       updateNavbar();
